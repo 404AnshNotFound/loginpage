@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Products</title>
+</head>
+<body>
+
+<table border="2" cellspacing="4">
+
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="prod : ${products}">
+            <td th:text="${prod.id}"></td>
+            <td th:text="${prod.name}"></td>
+
+            <td>
+                <a th:href="@{/api/edit/{id}(id=${prod.id})}">
+                    Edit
+                </a>
+            </td>
+
+            <td>
+                <a th:href="@{/api/delete/{id}(id=${prod.id})}">
+                    Delete
+                </a>
+            </td>
+
+        </tr>
+    </tbody>
+
+</table>
+
+<br>
+
+<a th:href="@{/api/new}">Add Product</a>
+<h2>Students</h2>
+
+<table border="2">
+
+<tr>
+    <th>Id</th>
+    <th>Name</th>
+    <th>Password</th>
+    <th>Edit</th>
+    <th>Delete</th>
+</tr>
+
+<tr th:each="stu : ${students}">
+    <td th:text="${stu.id}"></td>
+    <td th:text="${stu.name}"></td>
+    <td th:text="${stu.password}"></td>
+
+    <td>
+        <a th:href="@{/api/student/edit/{id}(id=${stu.id})}">
+            Edit
+        </a>
+    </td>
+
+    <td>
+        <a th:href="@{/api/student/delete/{id}(id=${stu.id})}">
+            Delete
+        </a>
+    </td>
+
+</tr>
+
+</table>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<form th:action="@{/api/student/save}"
+      th:object="${student}"
+      method="post">
+
+    <input type="hidden" th:field="*{id}">
+
+    Name
+    <input type="text" th:field="*{name}">
+    <br><br>
+
+    Password
+    <input type="text" th:field="*{password}">
+    <br><br>
+
+    <button type="submit">
+        Save
+    </button>
+
+</form>
+
+</body>
+</html>
